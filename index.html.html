@@ -1,0 +1,562 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabores Criollos</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+        }
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        .top-bar {
+            background: #0f0f0f;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #e67e22;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+        .top-bar .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #e67e22;
+            letter-spacing: 1px;
+        }
+        .top-bar .logo p {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-top: -4px;
+        }
+        .top-bar .nav-center a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+        .top-bar .nav-center a:hover {
+            background: #e67e22;
+        }
+        .top-bar .social-right a {
+            color: #fff;
+            font-size: 1.6rem;
+            margin-left: 15px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .top-bar .social-right a:hover {
+            color: #e67e22;
+            transform: scale(1.1);
+        }
+
+        .hero {
+            background: url('https://images.pexels.com/photos/3186654/pexels-photo-3186654.jpeg') center/cover no-repeat;
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            transition: transform 0.4s ease;
+        }
+        .hero:hover {
+            transform: scale(1.02);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+        }
+        .hero h2 {
+            font-size: 3rem;
+            z-index: 2;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.8);
+        }
+        .hero p {
+            font-size: 1.3rem;
+            z-index: 2;
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .section-hero {
+            background-size: cover;
+            background-position: center;
+            padding: 40px 30px;
+            border-radius: 20px;
+            margin: 30px 0 10px;
+            position: relative;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            transition: transform 0.3s;
+        }
+        .section-hero:hover {
+            transform: scale(1.01);
+        }
+        .section-hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.55);
+            border-radius: 20px;
+        }
+        .section-hero h2,
+        .section-hero p {
+            position: relative;
+            z-index: 2;
+        }
+        .section-hero h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+        }
+        .section-hero p {
+            font-size: 1.1rem;
+            color: #f0e6d3;
+            max-width: 600px;
+            margin-top: 8px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .menu-section {
+            background: #1e1e1e;
+            margin: 10px 0 30px;
+            border-radius: 16px;
+            border-left: 6px solid #e67e22;
+            overflow: hidden;
+        }
+        .menu-section .section-header {
+            background: #2a2a2a;
+            padding: 18px 25px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+            user-select: none;
+        }
+        .menu-section .section-header:hover {
+            background: #333;
+        }
+        .menu-section .section-header h3 {
+            font-size: 1.6rem;
+            color: #e67e22;
+            margin: 0;
+        }
+        .menu-section .section-header .arrow {
+            font-size: 1.6rem;
+            color: #e67e22;
+            transition: transform 0.3s;
+        }
+        .menu-section .section-header .arrow.open {
+            transform: rotate(180deg);
+        }
+        .menu-section .section-content {
+            padding: 0 25px 25px;
+            display: none;
+        }
+        .menu-section .section-content.open {
+            display: block;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #333;
+            transition: 0.2s;
+        }
+        .menu-item:hover {
+            background: #252525;
+            padding-left: 8px;
+        }
+        .menu-item .item-info .item-name {
+            font-weight: 600;
+            color: #fff;
+        }
+        .menu-item .item-info .item-desc {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+        .menu-item .item-price {
+            font-weight: 700;
+            color: #e67e22;
+            font-size: 1.1rem;
+        }
+
+        .quienes-somos {
+            background: #1e1e1e;
+            padding: 40px 30px;
+            border-radius: 20px;
+            margin: 40px 0;
+            border-left: 6px solid #e67e22;
+        }
+        .quienes-somos h2 {
+            color: #e67e22;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .quienes-somos p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .footer-contact {
+            background: #0f0f0f;
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-top: 3px solid #e67e22;
+            text-align: center;
+        }
+        .footer-contact .logo-footer h2 {
+            font-size: 2.5rem;
+            color: #e67e22;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+        .footer-contact .logo-footer p {
+            color: #aaa;
+            font-size: 1rem;
+            margin-top: -4px;
+        }
+        .footer-contact .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px 40px;
+            margin-top: 20px;
+        }
+        .footer-contact .contact-info p {
+            color: #ddd;
+            font-size: 1rem;
+        }
+        .footer-contact .contact-info strong {
+            color: #e67e22;
+        }
+
+        .footer-bottom {
+            background: #0a0a0a;
+            text-align: center;
+            padding: 15px 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .btn-subir {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #e67e22;
+            color: #fff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+            transition: 0.3s;
+            z-index: 999;
+        }
+        .btn-subir:hover {
+            background: #d35400;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 700px) {
+            .top-bar {
+                flex-wrap: wrap;
+                gap: 10px;
+                justify-content: center;
+            }
+            .top-bar .nav-center a {
+                margin: 0 8px;
+                font-size: 0.9rem;
+                padding: 4px 10px;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .section-hero h2 {
+                font-size: 2rem;
+            }
+            .section-hero {
+                padding: 30px 20px;
+                min-height: 120px;
+            }
+            .menu-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+            }
+            .footer-contact .contact-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== BARRA SUPERIOR ===== -->
+    <div class="top-bar">
+        <div class="logo">
+            <h1>Sabores Criollos</h1>
+            <p>Comida casera · Parrilla · Delivery</p>
+        </div>
+        <div class="nav-center">
+            <a href="#inicio">Inicio</a>
+            <a href="#menu">Menú</a>
+            <a href="#quienes">Quiénes somos</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+        <div class="social-right">
+            <a href="#" title="WhatsApp">📱</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Facebook">📘</a>
+        </div>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section id="inicio" class="hero">
+        <div>
+            <h2>Sabores Criollos</h2>
+            <p>Empanadas · Asado · Pizza · Hamburguesas</p>
+        </div>
+    </section>
+
+    <!-- ===== MENÚ ===== -->
+    <div id="menu" class="container">
+
+        <!-- ASADOS -->
+        <div class="section-hero" style="background-image: url('https://images.pexels.com/photos/3186654/pexels-photo-3186654.jpeg');">
+            <h2>🔥 Nuestros Asados</h2>
+            <p>Cada bocado es una explosión de sabor a leña y campo, con la carne perfectamente asada y el toque único de nuestra parrilla.</p>
+        </div>
+        <div class="menu-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h3>🔥 Asados</h3>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Parrillada Completa</div><div class="item-desc">Para 2 personas, con achuras</div></div>
+                    <span class="item-price">$12.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Tira de Asado</div><div class="item-desc">Con chimichurri y ensalada</div></div>
+                    <span class="item-price">$8.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Vacío a la Parrilla</div><div class="item-desc">Con papas al horno</div></div>
+                    <span class="item-price">$9.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Matambre</div><div class="item-desc">Relleno con verduras</div></div>
+                    <span class="item-price">$7.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Choripán</div><div class="item-desc">Con salsa criolla</div></div>
+                    <span class="item-price">$4.500</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAPAS FRITAS -->
+        <div class="section-hero" style="background-image: url('https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg');">
+            <h2>🍟 Nuestras Papas</h2>
+            <p>Crujientes por fuera, suaves por dentro, bañadas en el sabor irresistible de nuestras salsas caseras.</p>
+        </div>
+        <div class="menu-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h3>🍟 Papas Fritas</h3>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Papas Clásicas</div><div class="item-desc">Con sal marina y especias</div></div>
+                    <span class="item-price">$3.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Papas con Cheddar</div><div class="item-desc">Con panceta y verdeo</div></div>
+                    <span class="item-price">$4.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Papas Bravas</div><div class="item-desc">Salsa picante y alioli</div></div>
+                    <span class="item-price">$4.000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- HAMBURGUESAS -->
+        <div class="section-hero" style="background-image: url('https://images.pexels.com/photos/1633578/pexels-photo-1633578.jpeg');">
+            <h2>🍔 Nuestras Hamburguesas</h2>
+            <p>Carne jugosa, queso derretido y el toque especial de nuestros ingredientes frescos en cada mordida.</p>
+        </div>
+        <div class="menu-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h3>🍔 Hamburguesas</h3>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Simple</div><div class="item-desc">Carne, lechuga, tomate</div></div>
+                    <span class="item-price">$5.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Doble</div><div class="item-desc">Con queso cheddar y bacon</div></div>
+                    <span class="item-price">$7.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Especial</div><div class="item-desc">Con huevo frito, cheddar y panceta</div></div>
+                    <span class="item-price">$8.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Veggie</div><div class="item-desc">Medallón de lentejas, palta</div></div>
+                    <span class="item-price">$6.000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- POSTRES -->
+        <div class="section-hero" style="background-image: url('https://images.pexels.com/photos/1326944/pexels-photo-1326944.jpeg');">
+            <h2>🍰 Nuestros Postres</h2>
+            <p>El broche de oro perfecto: dulzura casera, texturas suaves y sabores que te enamoran.</p>
+        </div>
+        <div class="menu-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h3>🍰 Postres</h3>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Flan Casero</div><div class="item-desc">Con dulce de leche y crema</div></div>
+                    <span class="item-price">$2.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Helado Artesanal</div><div class="item-desc">Sabores: chocolate, vainilla, frutilla</div></div>
+                    <span class="item-price">$3.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Torta de Chocolate</div><div class="item-desc">Con crema chantilly</div></div>
+                    <span class="item-price">$4.000</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Panqueques</div><div class="item-desc">Con dulce de leche o frutas</div></div>
+                    <span class="item-price">$3.500</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- BEBIDAS -->
+        <div class="section-hero" style="background-image: url('https://images.pexels.com/photos/2131340/pexels-photo-2131340.jpeg');">
+            <h2>🥤 Nuestras Bebidas</h2>
+            <p>Refrescante, natural y perfecta para acompañar cada momento con el sabor que elegís.</p>
+        </div>
+        <div class="menu-section">
+            <div class="section-header" onclick="toggleSection(this)">
+                <h3>🥤 Bebidas</h3>
+                <span class="arrow">▼</span>
+            </div>
+            <div class="section-content">
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Gaseosa</div><div class="item-desc">Lata 350ml (varios sabores)</div></div>
+                    <span class="item-price">$1.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Cerveza Artesanal</div><div class="item-desc">Rubia o Negra (500ml)</div></div>
+                    <span class="item-price">$2.500</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Agua Saborizada</div><div class="item-desc">500ml (limón, durazno)</div></div>
+                    <span class="item-price">$1.800</span>
+                </div>
+                <div class="menu-item">
+                    <div class="item-info"><div class="item-name">Café / Té</div><div class="item-desc">Con leche o solo</div></div>
+                    <span class="item-price">$1.200</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ===== QUIÉNES SOMOS ===== -->
+    <section id="quienes" class="container">
+        <div class="quienes-somos">
+            <h2>👨‍🍳 Quiénes somos</h2>
+            <p>
+                Somos un equipo de apasionados por la cocina criolla, que nació con la idea de compartir los sabores de nuestra tierra. 
+                Empanadas horneadas con masa casera, pizzas con ingredientes frescos, hamburguesas jugosas y el mejor asado a la parrilla, 
+                todo hecho con materia prima de calidad y mucho amor. Nuestro objetivo es que cada bocado te haga sentir como en casa.
+            </p>
+            <p style="margin-top: 12px;">
+                Trabajamos con productos locales y recetas heredadas de generación en generación. 
+                Porque para nosotros, la comida no es solo alimento, es cultura, es encuentro y es felicidad.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <section id="contacto" class="footer-contact">
+        <div class="container">
+            <div class="logo-footer">
+                <h2>Sabores Criollos</h2>
+                <p>Comida casera · Parrilla · Delivery</p>
+            </div>
+            <div class="contact-info">
+                <p><strong>📞 Teléfono:</strong> 011-1234-5678</p>
+                <p><strong>📱 WhatsApp:</strong> 11-1234-5678</p>
+                <p><strong>✉️ Email:</strong> info@saborescriollos.com</p>
+                <p><strong>📍 Dirección:</strong> Calle Principal 456, Ciudad</p>
+                <p><strong>🕒 Horario:</strong> Lun a Dom 10:00 – 23:00 hs</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER BOTTOM ===== -->
+    <div class="footer-bottom">
+        <p>&copy; 2026 Sabores Criollos · Todos los derechos reservados</p>
+    </div>
+
+    <!-- ===== BOTÓN SUBIR ===== -->
+    <a href="#" class="btn-subir" title="Subir">↑</a>
+
+    <!-- ===== JAVASCRIPT ACORDEÓN ===== -->
+    <script>
+        function toggleSection(header) {
+            var content = header.nextElementSibling;
+            var arrow = header.querySelector('.arrow');
+            content.classList.toggle('open');
+            arrow.classList.toggle('open');
+        }
+    </script>
+
+</body>
+</html>
